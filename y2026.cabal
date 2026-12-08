@@ -4,7 +4,6 @@ version:            0.1.0.0
 author:             Stephen Onnen
 maintainer:         stephen.onnen@gmail.com
 build-type:         Simple
-extra-doc-files:    CHANGELOG.md
 
 common shared
     ghc-options:      -Wall
