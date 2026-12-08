@@ -1,8 +1,6 @@
 cabal-version:      3.14
 name:               y2026
 version:            0.1.0.0
-license:            BSD-3-Clause
-license-file:       LICENSE
 author:             Stephen Onnen
 maintainer:         stephen.onnen@gmail.com
 build-type:         Simple
