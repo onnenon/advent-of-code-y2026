@@ -1,0 +1,13 @@
+module Main (main) where
+
+import Aoc (runDay)
+import Day01 qualified
+import System.Environment (getArgs)
+import System.Exit (die)
+
+main :: IO ()
+main = do
+  args <- getArgs
+  case args of
+    ("1" : rest) -> runDay Day01.solve rest
+    _ -> die "Usage: y2026 <day> <path> <part1|part2>"

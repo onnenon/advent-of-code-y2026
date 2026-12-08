@@ -1,0 +1,24 @@
+# Cabal / GHC
+dist-newstyle/
+dist/
+.ghc.environment.*
+cabal.project.local
+cabal.project.local~
+*.o
+*.hi
+*.dyn_o
+*.dyn_hi
+*.chi
+*.chs.h
+*.hp
+*.prof
+*.tix
+
+# Haskell Language Server
+.hie/
+
+# Advent of Code puzzle inputs
+inputs/
+
+# macOS
+.DS_Store
