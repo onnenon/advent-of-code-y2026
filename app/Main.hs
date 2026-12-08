@@ -10,4 +10,4 @@ main = do
   args <- getArgs
   case args of
     ("1" : rest) -> runDay Day01.solve rest
-    _ -> die "Usage: y2026 <day> <path> <part1|part2>"
+    _ -> die "Usage: y2026 <day> <part1|part2> <path>"

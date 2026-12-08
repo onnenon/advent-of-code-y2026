@@ -6,7 +6,7 @@ maintainer:         stephen.onnen@gmail.com
 build-type:         Simple
 
 common shared
-    ghc-options:      -Wall
+    ghc-options:      -Wall -haddock
     default-language: GHC2024
     build-depends:
         base ^>=4.22.0.0,

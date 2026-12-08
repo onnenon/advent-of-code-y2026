@@ -20,5 +20,13 @@ parseInput = map read . lines
 buildFreqMap :: [Int] -> Map Int Int
 buildFreqMap = Map.fromListWith (+) . map (,1)
 
+-- | Product of the 3 most common ('Part1') or least common ('Part2') IDs in a list of IDs
+--
+-- @
+-- >>> solve Part1 (unlines ["2", "2", "2", "2", "3", "3", "3", "5", "5", "7"])
+-- 30
+-- >>> solve Part2 (unlines ["2", "2", "2", "2", "3", "3", "3", "5", "5", "7"])
+-- 105
+-- @
 solve :: Part -> String -> Int
 solve p c = c & parseInput & buildFreqMap & (getThree p) & product
