@@ -18,7 +18,8 @@ library
     exposed-modules:
         Aoc,
         Day01,
-        Day02
+        Day02,
+        Day03
 
 executable y2026
     import:           shared
