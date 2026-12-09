@@ -17,7 +17,8 @@ library
     hs-source-dirs:  lib
     exposed-modules:
         Aoc,
-        Day01
+        Day01,
+        Day02
 
 executable y2026
     import:           shared

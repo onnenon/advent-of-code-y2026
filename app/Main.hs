@@ -2,6 +2,7 @@ module Main (main) where
 
 import Aoc (runDay)
 import Day01 qualified
+import Day02 qualified
 import System.Environment (getArgs)
 import System.Exit (die)
 
@@ -10,4 +11,5 @@ main = do
   args <- getArgs
   case args of
     ("1" : rest) -> runDay Day01.solve rest
+    ("2" : rest) -> runDay Day02.solve rest
     _ -> die "Usage: y2026 <day> <part1|part2> <path>"
