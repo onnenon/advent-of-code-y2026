@@ -10,7 +10,8 @@ common shared
     default-language: GHC2024
     build-depends:
         base ^>=4.21.2.0,
-        containers
+        containers,
+        array
 
 library
     import:          shared
