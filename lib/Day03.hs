@@ -1,8 +1,10 @@
 module Day03 (solve) where
 
 import Aoc (Part (..))
-import Data.Array (Array, bounds, listArray, (!))
 import Data.Function ((&))
+import Data.List (tails)
+import Data.Set (Set)
+import Data.Set qualified as Set
 
 type Coord = (Int, Int)
 
@@ -12,54 +14,52 @@ data Tile = Tree | Ground deriving (Show, Eq)
 
 data Square = Square Coord Offset deriving (Show)
 
-newtype Forest = Forest (Array Coord Tile) deriving (Show)
-
-tileAt :: Forest -> Coord -> Tile
-tileAt (Forest f) c = f ! c
+newtype TreeMap = TreeMap (Set Coord) deriving (Show)
 
 parseTile :: Char -> Tile
 parseTile '#' = Tree
 parseTile '.' = Ground
 parseTile _ = error "Unexpected Tile"
 
-parse :: String -> Forest
-parse content = Forest $ listArray ((0, 0), (maxR, maxC)) tiles
-  where
-    rows = lines content
-    maxR = length rows - 1
-    maxC = case rows of
-      [] -> error "invalid content"
-      (r : _) -> length r - 1
-    tiles = map parseTile (concat rows)
+parse :: String -> TreeMap
+parse content =
+  TreeMap $
+    Set.fromDistinctAscList
+      [ (r, c)
+      | (r, row) <- zip [0 ..] (lines content),
+        (c, ch) <- zip [0 ..] row,
+        parseTile ch == Tree
+      ]
 
-possibleSquares :: Part -> Forest -> [Square]
-possibleSquares part forest@(Forest f) =
-  [ Square (r, c) (dr, dc)
-  | r <- [0 .. maxR],
-    c <- [0 .. maxC],
-    tileAt forest (r, c) == Tree,
-    dr <- drs r c,
-    dc <- [1 .. maxDc r c dr]
+isTree :: TreeMap -> Coord -> Bool
+isTree (TreeMap trees) c = Set.member c trees
+
+possibleSquares :: Part -> TreeMap -> [Square]
+possibleSquares part (TreeMap trees) =
+  [ Square (r1, c1) (r2 - r1, c2 - c1)
+  | ((r1, c1) : rest) <- tails (Set.toAscList trees),
+    (r2, c2) <- candidates r1 rest,
+    c2 > c1
   ]
   where
-    (_, (maxR, maxC)) = bounds f
-    drs r c = case part of
-      Part1 -> [0]
-      Part2 -> [0 .. min c (maxR - r - 1)]
-    maxDc r c dr = min (maxC - c) (maxR - r - dr)
+    candidates r1 = case part of
+      Part1 -> takeWhile ((== r1) . fst)
+      Part2 -> id
 
-corners :: Square -> [Coord]
-corners (Square (r, c) (dr, dc)) =
-  [ (r, c),
-    (r + dr, c + dc),
-    (r + dc, c - dr),
+remainingCorners :: Square -> [Coord]
+remainingCorners (Square (r, c) (dr, dc)) =
+  [ (r + dc, c - dr),
     (r + dr + dc, c + dc - dr)
   ]
 
-isTreeSquare :: Forest -> Square -> Bool
-isTreeSquare f = all ((== Tree) . tileAt f) . corners
+hasRemainingCorners :: TreeMap -> Square -> Bool
+hasRemainingCorners treeMap = all (isTree treeMap) . remainingCorners
 
 solve :: Part -> String -> Int
-solve part content = forest & possibleSquares part & filter (isTreeSquare forest) & length
+solve part content =
+  treeMap
+    & possibleSquares part
+    & filter (hasRemainingCorners treeMap)
+    & length
   where
-    forest = parse content
+    treeMap = parse content
