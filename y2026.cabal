@@ -22,6 +22,7 @@ library
     Day02
     Day03
     Day04
+    Day05
 
 executable y2026
   import:         shared
