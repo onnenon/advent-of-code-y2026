@@ -46,4 +46,5 @@ parse :: String -> [Barcode]
 parse c = c & lines & map parseBarcode
 
 solve :: Part -> String -> Int
-solve _part content = content & parse & map minInstructions & sum
+solve Part1 content = content & parse & map minInstructions & sum
+solve Part2 content = content & parse & concat & minInstructions
