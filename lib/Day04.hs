@@ -2,7 +2,7 @@ module Day04 (solve) where
 
 import Aoc (Part (..))
 import Data.Function ((&))
-import Data.List (find, tails)
+import Data.List (find, transpose)
 import Data.Maybe (catMaybes, fromMaybe)
 
 data Color = R | O | Y | G | B | V deriving (Eq)
@@ -35,10 +35,13 @@ parse c = c & lines & map parseBarcode
 -- ["adg","be","cf"]
 -- @
 columns :: Int -> [a] -> [[a]]
-columns k = map takeEvery . take k . tails
+columns k = transpose . chunks
   where
-    takeEvery [] = []
-    takeEvery (x : xs) = x : takeEvery (drop (k - 1) xs)
+    chunks [] = []
+    chunks xs = let (row, rest) = splitAt k xs in row : chunks rest
+
+-- >>> fst $ splitAt 3 "abcdefghijk"
+-- "abc"
 
 -- | Check whether all known (@Just@) values in a column are equal.
 -- Columns with zero or one known values are trivially consistent.
