@@ -20,7 +20,8 @@ library
         Aoc,
         Day01,
         Day02,
-        Day03
+        Day03,
+        Day04
 
 executable y2026
     import:           shared
