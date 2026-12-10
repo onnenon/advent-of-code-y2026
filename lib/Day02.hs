@@ -44,5 +44,5 @@ greedyWalk = walk . rearrange
 -- * 'Part2': total distance after greedily rearranging instructions to maximize
 --   each step's distance.
 solve :: Part -> String -> Int
-solve Part1 content = content & parseInput & walk & sum
-solve Part2 content = content & parseInput & greedyWalk & sum
+solve Part1 input = input & parseInput & walk & sum
+solve Part2 input = input & parseInput & greedyWalk & sum

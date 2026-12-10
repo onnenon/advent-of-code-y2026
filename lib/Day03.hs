@@ -56,10 +56,10 @@ hasRemainingCorners :: TreeMap -> Square -> Bool
 hasRemainingCorners treeMap = all (isTree treeMap) . remainingCorners
 
 solve :: Part -> String -> Int
-solve part content =
+solve part input =
   treeMap
     & possibleSquares part
     & filter (hasRemainingCorners treeMap)
     & length
   where
-    treeMap = parse content
+    treeMap = parse input

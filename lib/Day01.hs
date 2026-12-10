@@ -29,4 +29,4 @@ buildFreqMap = Map.fromListWith (+) . map (,1)
 -- 105
 -- @
 solve :: Part -> String -> Int
-solve p c = c & parseInput & buildFreqMap & getThree p & product
+solve part input = input & parseInput & buildFreqMap & getThree part & product
