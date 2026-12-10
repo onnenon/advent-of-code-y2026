@@ -6,11 +6,11 @@ Haskell solutions for Advent of Code 2026.
 
 ```sh
 cabal build
-cabal run -- <day> <input-path> <part1|part2>
+cabal run -- <day> <part1|part2> <input-path>
 ```
 
 Example:
 
 ```sh
-cabal run -- 1 inputs/day1.txt part1
+cabal run -- 4 part1 inputs/day4.txt
 ```
