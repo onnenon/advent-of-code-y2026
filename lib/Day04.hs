@@ -40,9 +40,6 @@ columns k = transpose . chunks
     chunks [] = []
     chunks xs = let (row, rest) = splitAt k xs in row : chunks rest
 
--- >>> fst $ splitAt 3 "abcdefghijk"
--- "abc"
-
 -- | Check whether all known (@Just@) values in a column are equal.
 -- Columns with zero or one known values are trivially consistent.
 --
