@@ -17,6 +17,19 @@ cabal.project.local~
 # Haskell Language Server
 .hie/
 
+# Python / uv / Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.python-version.local
+build/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
 # Advent of Code puzzle inputs
 inputs/
 

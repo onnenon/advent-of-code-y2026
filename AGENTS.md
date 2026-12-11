@@ -20,8 +20,9 @@
 
 ## Project Layout
 
-- Cabal package `y2026` (`GHC2024`, `-Wall -haddock`).
-- `lib/Aoc.hs`: shared runner (`Part (..)`, `runDay`) and reusable cross-day utilities.
-- `lib/DayXX.hs`: one module per day exporting `solve` (keep helpers private); add each new module to `exposed-modules` in `y2026.cabal`.
-- `app/Main.hs`: thin CLI dispatcher calling into day modules.
-- `inputs/`: local puzzle inputs (gitignored).
+- `hs/`: Cabal package `y2026` (`GHC2024`, `-Wall -haddock`), wired up via root `cabal.project`.
+  - `hs/lib/Aoc.hs`: shared runner (`Part (..)`, `runDay`) and reusable cross-day utilities.
+  - `hs/lib/DayXX.hs`: one module per day exporting `solve` (keep helpers private); add each new module to `exposed-modules` in `hs/y2026.cabal`.
+  - `hs/app/Main.hs`: thin CLI dispatcher calling into day modules.
+- `py/`: Python (`uv`) mirror of functional solutions (`py/y2026/`).
+- `inputs/`: shared local puzzle inputs (gitignored).
