@@ -8,6 +8,12 @@ import Data.Ord (Down (Down))
 
 data Waypoint = R | O | Y | G | B | V deriving (Eq, Enum, Show)
 
+cycleLen :: Int
+cycleLen = 6
+
+startPosition :: Waypoint
+startPosition = R
+
 parseInput :: String -> [Waypoint]
 parseInput = mapMaybe parseWaypoint
 
@@ -20,21 +26,18 @@ parseWaypoint 'b' = Just B
 parseWaypoint 'v' = Just V
 parseWaypoint _ = Nothing
 
-cycleLen :: Int
-cycleLen = 6
-
 stepDistance :: Waypoint -> Waypoint -> Int
 stepDistance from to
   | from == to = cycleLen
   | otherwise = (fromEnum to - fromEnum from) `mod` cycleLen
 
 walk :: [Waypoint] -> [Int]
-walk ws = zipWith stepDistance (R : ws) ws
+walk ws = zipWith stepDistance (startPosition : ws) ws
 
 greedyWalk :: [Waypoint] -> [Int]
 greedyWalk = walk . rearrange
   where
-    rearrange = sortOn $ Down . stepDistance R
+    rearrange = sortOn $ Down . stepDistance startPosition
 
 -- | Solve Day 2 (Fulminating Farmland) for the given 'Part'.
 --
