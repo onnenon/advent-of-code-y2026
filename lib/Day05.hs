@@ -1,7 +1,7 @@
 module Day05 (solve) where
 
 import Aoc (Part (..))
-import Data.Set (Set, fromList, singleton, toList, unions)
+import Data.Set qualified as S
 import Numeric (showOct)
 
 data Button
@@ -12,6 +12,12 @@ data Button
   | Oct
   | Bksp
   deriving (Show)
+
+maxValue :: Integer
+maxValue = 9999
+
+maxPresses :: Int
+maxPresses = 3
 
 applyButton :: Button -> Integer -> Integer
 applyButton (Append i) a = 10 * a + i
@@ -35,12 +41,22 @@ parseButton e = error $ "Invalid input: " ++ e
 parse :: String -> [Button]
 parse = map parseButton . words . filter (`notElem` "[]")
 
-step :: [Button] -> Set Integer -> Set Integer
-step buttons current = fromList $ applyButton <$> buttons <*> toList current
+step :: [Button] -> S.Set Integer -> S.Set Integer
+step buttons current = S.fromList $ applyButton <$> buttons <*> S.toList current
+
+explore :: [Button] -> S.Set Integer -> S.Set Integer -> S.Set Integer
+explore buttons visited frontier
+  | S.null frontier = visited
+  | otherwise = explore buttons (S.union visited nextFrontier) nextFrontier
+  where
+    nextFrontier = (S.\\ visited) $ S.filter (<= maxValue) $ step buttons frontier
 
 solve :: Part -> String -> Integer
-solve _part input = sum $ reachable 3
+solve part input = sum $ case part of
+  Part1 -> reachable maxPresses
+  Part2 -> explore buttons start start
   where
+    start = S.singleton 0
     buttons = parse input
-    levels = iterate (step buttons) (singleton 0)
-    reachable n = unions . take (n + 1) $ levels
+    levels = iterate (step buttons) start
+    reachable n = S.unions . take (n + 1) $ levels
