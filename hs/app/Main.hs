@@ -6,6 +6,7 @@ import Day02 qualified
 import Day03 qualified
 import Day04 qualified
 import Day05 qualified
+import Day06 qualified
 import System.Environment (getArgs)
 import System.Exit (die)
 
@@ -18,4 +19,5 @@ main = do
     ("3" : rest) -> runDay Day03.solve rest
     ("4" : rest) -> runDay Day04.solve rest
     ("5" : rest) -> runDay Day05.solve rest
+    ("6" : rest) -> runDay Day06.solve rest
     _ -> die "Usage: y2026 <day> <part1|part2> <filename>"
