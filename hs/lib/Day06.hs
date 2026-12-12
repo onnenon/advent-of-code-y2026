@@ -1,6 +1,7 @@
 module Day06 (solve) where
 
 import Aoc (Part (..), splitBy)
+import Data.Function ((&))
 import Data.Map.Strict qualified as M
 import Data.Set qualified as S
 
@@ -24,16 +25,17 @@ buildGrid :: [Light] -> Grid
 buildGrid = M.fromListWith S.union
 
 findCenter :: Grid -> LightId
-findCenter g = go S.empty $ (nextRing g)
+findCenter g = go S.empty outerRing
   where
-    nextRing = M.filter (\nbrs -> length nbrs <= 3)
-    go _ [r] = r
-    go _ _ = 1
-
--- go seen r = undefined
+    outerRing = M.keysSet $ M.filter (\nbrs -> length nbrs <= 3) g
+    go seen ring = case S.toList ring of
+      [a] -> a
+      [] -> error "Invalid Grid"
+      _ ->
+        let ringNeighbors = foldMap (\lid -> M.findWithDefault S.empty lid g) ring
+            nextOuter = S.difference ringNeighbors seen
+            nextSeen = S.union ring seen
+         in go nextSeen nextOuter
 
 solve :: Part -> String -> Int
-solve _part = findCenter . buildGrid . parseLights
-
--- >>> buildGrid $ parseLights "544-7,6,2"
--- fromList [(2,fromList [544]),(6,fromList [544]),(7,fromList [544]),(544,fromList [2,6,7])]
+solve _part input = input & lines & concatMap parseLights & buildGrid & findCenter
